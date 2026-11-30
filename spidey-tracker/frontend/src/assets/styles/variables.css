@@ -1,0 +1,47 @@
+:root {
+  /* Paleta retro: fondo azul rey, paneles gris carbón, marcos azul cielo. */
+  --color-bg: #13235c;
+  --color-bg-soft: #1a2e70;
+  --color-surface: #24282d;
+  --color-surface-2: #2e3338;
+  --color-surface-3: #383e44;
+  --color-border: #4f86b8;
+  --color-border-strong: #7fb3dc;
+  --color-text: #f2f8ff;
+  --color-text-muted: #a8d4ee;
+  --color-text-dim: #7d9cb3;
+
+  /* Azul cielo para navegación y foco; rojo arácnido para acciones principales. */
+  --color-accent: #7fc4ee;
+  --color-accent-strong: #a8dcff;
+  --color-accent-soft: rgba(127, 196, 238, 0.14);
+  --color-brand: #e23b3b;
+  --color-brand-hover: #f25a5a;
+  --color-brand-soft: rgba(226, 59, 59, 0.14);
+
+  /* Estados reutilizables en chips, alertas y tablas. */
+  --color-success: #5fd38d;
+  --color-success-soft: rgba(95, 211, 141, 0.14);
+  --color-warning: #ffcf7a;
+  --color-warning-soft: rgba(255, 207, 122, 0.14);
+  --color-danger: #ff5c5c;
+  --color-danger-soft: rgba(255, 92, 92, 0.14);
+  --color-info: #7fc4ee;
+  --color-info-soft: rgba(127, 196, 238, 0.14);
+
+  /* Tipografías retro (se cargan desde Google Fonts en index.html). */
+  --font-display: 'Silkscreen', 'Courier New', monospace;
+  --font-body: 'Rubik', system-ui, -apple-system, sans-serif;
+  --font-mono: 'VT323', 'Courier New', monospace;
+
+  /* Esquinas cuadradas y sombras duras, estilo pixel. */
+  --border: 2px solid var(--color-border);
+  --border-strong: 2px solid var(--color-border-strong);
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 4px;
+  --shadow-panel: 6px 6px 0 #0a1440;
+  --sidebar-width: 250px;
+  --transition: 160ms ease;
+}

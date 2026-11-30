@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reporte Proyecto Final - Spidey Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;600&family=Petit+Formal+Script&family=Poppins:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --rosa: #ea5f85; --marino: #16235a; --durazno: #f4b56a; }
+  @page { size: Letter; margin: 2.5cm 2.5cm 2.5cm 2.5cm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.5; color: #111; }
+  h1 { font-family: "Comfortaa", sans-serif; font-weight: 400; color: var(--rosa); font-size: 19pt; margin: 24px 0 10px; page-break-after: avoid; }
+  h2 { font-family: "Comfortaa", sans-serif; font-weight: 600; color: var(--marino); font-size: 13.5pt; margin: 18px 0 6px; page-break-after: avoid; }
+  h3 { font-family: "Poppins", sans-serif; font-weight: 600; color: var(--marino); font-size: 11pt; margin: 14px 0 4px; page-break-after: avoid; }
+  p { margin: 6px 0 9px; text-align: justify; }
+  ul { margin: 4px 0 8px; padding-left: 22px; text-align: justify; }
+  li { margin: 2px 0; }
+  code { font-family: "Courier New", monospace; font-size: 9.5pt; background: #fceaef; padding: 0 2px; }
+  pre { font-family: "Courier New", monospace; font-size: 8.8pt; background: #f5f5f5; border-left: 3px solid var(--rosa); padding: 8px 10px; margin: 6px 0 10px; white-space: pre-wrap; page-break-inside: avoid; line-height: 1.3; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: var(--rosa); color: #fff; text-align: left; padding: 5px 7px; font-family: "Poppins", sans-serif; font-weight: 400; }
+  td { border-bottom: 1px solid #f2c4d1; padding: 5px 7px; vertical-align: top; }
+  figure { margin: 10px 0 14px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 5.6in; border: 1px solid #ddd; }
+  figure.sm img { max-width: 62%; max-height: 3.9in; }
+  figure.md img { max-width: 80%; }
+  figure.rub img { max-height: 8.2in; border: none; }
+  .script { font-family: "Petit Formal Script", cursive; color: var(--durazno); }
+  .portada { page-break-after: always; text-align: center; font-family: "Poppins", sans-serif; }
+  .portada p { text-align: center; margin: 4px 0; }
+  .portada img.logo { width: 150px; display: block; margin: 40px auto 26px; }
+  .portada .uni { color: var(--durazno); font-size: 11pt; line-height: 1.6; }
+  .portada .materia { font-family: "Petit Formal Script", cursive; color: var(--rosa); font-size: 24pt; margin-top: 70px; }
+  .portada .geo { font-family: "Bebas Neue", sans-serif; color: var(--rosa); font-size: 21pt; letter-spacing: 1px; }
+  .portada .proyecto { font-family: "Bebas Neue", sans-serif; color: var(--marino); font-size: 21pt; letter-spacing: 1px; margin-top: 70px; }
+  .portada .nombres { color: var(--rosa); font-size: 11pt; line-height: 1.7; margin-top: 80px; }
+  .portada .docente { color: var(--rosa); font-size: 11pt; margin-top: 50px; }
+  .portada .fecha { color: var(--durazno); font-style: italic; font-size: 11pt; margin-top: 60px; }
+  .salto { page-break-before: always; }
+  .datos td:first-child { width: 32%; font-weight: bold; }
+  .pts { color: var(--rosa); font-family: "Poppins", sans-serif; font-weight: 400; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+  <img class="logo" src="img/logo-lasalle.png" alt="Universidad La Salle Bajío">
+  <p class="uni">Universidad De La Salle Bajío<br>Ing. en Software y Sistemas Computacionales</p>
+  <p class="materia">Aplicación de sistemas</p>
+  <p class="geo">GEOREFERENCIADOS</p>
+  <p class="proyecto">PROYECTO FINAL: SPIDER TRACKER</p>
+  <p class="nombres">Fernanda Estefania Ballesteros Moreno - 79123<br>Erick Gustavo Estrada Medina - 79024<br>Rogelio Emmanuel Ayala Melendez - 79236</p>
+  <p class="docente">Docente: Ramírez Flores Jair Emmanuel</p>
+  <p class="fecha">20 de Noviembre de 2026, León Gto.</p>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<h1>Introducción</h1>
+<p>En las grandes ciudades, la información sobre incidentes de seguridad suele estar dispersa en reportes aislados, testimonios y registros sin una referencia geográfica clara. Esto dificulta identificar dónde se concentran los problemas, qué zonas requieren más atención y cómo se relacionan los hechos entre sí. Cuando la ubicación no forma parte central del dato, los patrones espaciales quedan ocultos y la toma de decisiones se vuelve lenta e imprecisa.</p>
+<p>Este proyecto presenta <span class="script">Spidey Tracker</span>, una aplicación web georreferenciada que centraliza el seguimiento de avistamientos, crímenes y villanos en la ciudad de León, Guanajuato, tomando como caso de estudio el universo de Spider-Man. Aunque el contexto es temático, el problema que resuelve es real y aplicable a la seguridad urbana: registrar hechos con su ubicación exacta, delimitar zonas de interés y consultar, filtrar y relacionar la información sobre un mapa interactivo.</p>
+<p>En el proyecto juntamos todo lo que trabajamos durante el semestre: mapas con Leaflet, datos en formato GeoJSON, una API REST con Node.js y Express organizada en capas, validación y manejo de errores, persistencia en MongoDB con relaciones entre entidades y el despliegue en internet. En este reporte explicamos la problemática, cómo la resuelve la aplicación, cómo se desarrolló paso a paso y mostramos capturas reales de cada requisito de la rúbrica funcionando.</p>
+
+<table class="datos">
+  <tr><th colspan="2">Datos de acceso</th></tr>
+  <tr><td>Aplicación publicada</td><td>https://spidey-tracker-black.vercel.app</td></tr>
+  <tr><td>API (backend)</td><td>https://spidey-tracker-tasw.onrender.com/api</td></tr>
+  <tr><td>Usuario de prueba</td><td>spidey@spideytracker.com / spidey8123</td></tr>
+  <tr><td>Repositorio</td><td>https://github.com/Fernanda-Ballesteros/spidey-tracker</td></tr>
+</table>
+<p>El backend está en el plan gratis de Render, que apaga el servidor después de 15 minutos sin uso. La primera petición puede tardar cerca de 50 segundos mientras despierta; después responde normal.</p>
+
+<!-- 1. PROBLEMÁTICA -->
+<h1>Problemática y solución</h1>
+<h2>Problemática</h2>
+<p>La temática es de Spider-Man, pero el problema real es de <b>seguridad ciudadana</b>. Cuando se quiere decidir dónde patrullar, la información de los incidentes suele estar regada: un reporte dice "por el centro", otro da una dirección y otro solo menciona una colonia. Sin ubicar los incidentes en un mapa es difícil ver en qué partes de la ciudad se juntan los crímenes, dónde se mueven los sospechosos y qué zonas necesitan más vigilancia.</p>
+
+<h2>Cómo la resuelve Spidey Tracker</h2>
+<p>La aplicación funciona como un centro de mando. Cada registro está ligado a una <b>ubicación exacta</b> guardada como GeoJSON Point:</p>
+<ul>
+  <li><b>Ubicaciones:</b> se registran con un clic en el mapa y tienen una categoría (avistamiento, crimen, guarida o punto de interés).</li>
+  <li><b>Crímenes:</b> cada crimen apunta a la ubicación donde pasó y, si se sabe, al villano responsable y al avistamiento relacionado.</li>
+  <li><b>Avistamientos:</b> registran dónde y cuándo se vio al héroe, con testigo y estado de verificación.</li>
+  <li><b>Villanos:</b> guardan su historial, nivel de amenaza y sus guaridas conocidas (que también son ubicaciones del mapa).</li>
+  <li><b>Zonas de riesgo:</b> el usuario dibuja polígonos sobre el mapa y puede filtrar qué pasa dentro de cada zona.</li>
+</ul>
+<p>La ubicación es parte central de la solución y no un adorno: el filtro por zona es una consulta geográfica real en MongoDB (<code>$geoWithin</code>), y el detalle de un crimen calcula en qué zona ocurrió con <code>$geoIntersects</code>.</p>
+
+<!-- 2. TECNOLOGÍAS -->
+<h1>Tecnologías utilizadas</h1>
+<table>
+  <tr><th>Parte</th><th>Tecnología</th><th>Para qué se usó</th></tr>
+  <tr><td>Frontend</td><td>Vue 3 + Vite</td><td>Proyecto creado con plantilla de Vite. Vistas, componentes y rutas.</td></tr>
+  <tr><td>Estado global</td><td>Pinia</td><td>Stores de sesión, ubicaciones, zonas y alertas.</td></tr>
+  <tr><td>Rutas del front</td><td>Vue Router</td><td>Navegación y protección de vistas internas.</td></tr>
+  <tr><td>Mapa</td><td>Leaflet + OpenStreetMap</td><td>Mapa, marcadores por categoría, popups y capa de zonas.</td></tr>
+  <tr><td>Trazo de zonas</td><td>Leaflet-Geoman</td><td>Dibujar polígonos sobre el mapa.</td></tr>
+  <tr><td>Peticiones</td><td>Axios</td><td>Llamadas a la API con el token en cada petición.</td></tr>
+  <tr><td>Backend</td><td>Node.js + Express 5</td><td>API REST en capas.</td></tr>
+  <tr><td>Base de datos</td><td>MongoDB Atlas + Mongoose</td><td>Modelos, relaciones con ObjectId, GeoJSON e índices 2dsphere.</td></tr>
+  <tr><td>Seguridad</td><td>bcryptjs, jsonwebtoken, dotenv, cors</td><td>Contraseñas cifradas, sesión con JWT, variables en .env y orígenes permitidos.</td></tr>
+  <tr><td>Despliegue</td><td>Vercel, Render y Atlas</td><td>Frontend, backend y base de datos en internet.</td></tr>
+</table>
+
+<!-- 3. DESARROLLO -->
+<h1 class="salto">Desarrollo</h1>
+
+<h2>Paso 1. Estructura del repositorio</h2>
+<p>Se usó un solo repositorio público con dos carpetas: <code>backend/</code> y <code>frontend/</code>. El backend sigue la estructura del semestre: config, models, routes, services, middlewares y utils.</p>
+<pre>spidey-tracker/
+├─ README.md               (instrucciones para correrlo localmente)
+├─ backend/
+│  ├─ .env.example         (variables sin datos reales)
+│  ├─ package.json
+│  └─ src/
+│     ├─ index.js          (conecta a MongoDB e inicia el servidor)
+│     ├─ app.js            (cors, json, rutas y manejadores de error)
+│     ├─ config/           database.js
+│     ├─ models/           user, location, zone, villian, sighting, crime
+│     ├─ routes/           un router por entidad + index.js
+│     ├─ services/         un servicio por entidad
+│     ├─ middlewares/      validadores, requireAuth y error.handler.js
+│     ├─ utils/            appError, token, constants, validation, schemaOptions
+│     └─ data/             seed con datos de prueba
+└─ frontend/
+   ├─ vercel.json
+   └─ src/
+      ├─ api/axios.js
+      ├─ router/index.js
+      ├─ stores/           auth, locations, zones, alerts
+      ├─ components/       BaseMap.vue, modales, paneles
+      └─ views/            Login, Register, Map, Villains, Crimes, Sightings</pre>
+<figure class="md"><img src="img/fer-arbol-vscode.png"></figure>
+<figure><img src="img/71-gh-backend-src.jpg"></figure>
+
+<h2>Paso 2. Conexión con MongoDB Atlas y archivo .env</h2>
+<p>La conexión está en <code>config/database.js</code> y usa la variable <code>MONGODB_URI</code>. Al conectarse solo se imprime el host y el nombre de la base, nunca la cadena completa, porque lleva la contraseña.</p>
+<pre>await mongoose.connect(process.env.MONGODB_URI, {
+  serverSelectionTimeoutMS: 10000
+});
+
+const { host, name } = mongoose.connection;
+console.log(`Conexión a MongoDB establecida: ${host}/${name}`);</pre>
+<p>Las credenciales y la cadena de conexión solo viven en <code>backend/.env</code>, que está en el <code>.gitignore</code>. En producción las mismas variables se capturaron en el panel de Render. El repositorio incluye un <code>.env.example</code> sin datos reales:</p>
+<table>
+  <tr><th>Variable</th><th>Qué guarda</th></tr>
+  <tr><td><code>MONGODB_URI</code></td><td>Cadena de conexión de MongoDB Atlas</td></tr>
+  <tr><td><code>JWT_SECRET</code></td><td>Secreto para firmar los tokens de sesión</td></tr>
+  <tr><td><code>JWT_EXPIRES_IN</code></td><td>Duración del token (por defecto 1d)</td></tr>
+  <tr><td><code>FRONTEND_ORIGINS</code></td><td>Dominios permitidos por CORS</td></tr>
+  <tr><td><code>PORT</code></td><td>Puerto del servidor</td></tr>
+  <tr><td><code>SEED_USER_PASSWORD</code> / <code>SEED_ADMIN_PASSWORD</code></td><td>Contraseñas de los usuarios que crea el seed</td></tr>
+</table>
+<figure><img src="img/73-gh-env-example.jpg"></figure>
+
+<h2>Paso 3. Modelos de MongoDB y sus relaciones</h2>
+<p>Se hicieron 6 modelos con Mongoose. Además de usuarios, ubicaciones y zonas, el proyecto tiene 3 entidades propias: <b>villanos, avistamientos y crímenes</b>.</p>
+<table>
+  <tr><th>Modelo</th><th>Campos principales</th><th>Referencias (ObjectId + populate)</th></tr>
+  <tr><td>User</td><td>name, email (único), password (hash, select:false), role</td><td>—</td></tr>
+  <tr><td>Location</td><td>name, description, category, point (GeoJSON Point)</td><td>createdBy → User</td></tr>
+  <tr><td>Zone</td><td>name, description, riskLevel, area (GeoJSON Polygon)</td><td>createdBy → User</td></tr>
+  <tr><td>Villain</td><td>name, alias, history, powers[], threatLevel, status</td><td>knownLocations[] → Location, createdBy → User</td></tr>
+  <tr><td>Sighting</td><td>seenAt, status, witness, notes</td><td>location → Location, reportedBy → User</td></tr>
+  <tr><td>Crime</td><td>type, description, occurredAt, severity, status</td><td>location → Location, villain → Villain, sighting → Sighting, reportedBy → User</td></tr>
+</table>
+<pre>              User
+   ┌───────────┼──────────────┬─────────────┐
+createdBy   createdBy     reportedBy    reportedBy
+   │           │              │             │
+ Zone      Location ◄─────── Sighting       │
+               ▲  ▲               ▲          │
+ knownLocations│  └── location ── Crime ─────┘
+               │                    │
+            Villain ◄──── villain ──┘</pre>
+
+<h3>Ubicación como GeoJSON Point</h3>
+<p>Las coordenadas siempre se guardan en orden <b>[longitud, latitud]</b>, que es el estándar de GeoJSON y lo que pide MongoDB para el índice 2dsphere. Leaflet trabaja al revés ([lat, lng]), por eso el front manda <code>latitude</code> y <code>longitude</code> por separado y el servicio arma el arreglo.</p>
+<pre>point: {
+  type: { type: String, enum: ["Point"], default: "Point", required: true },
+  coordinates: {
+    type: [Number],
+    required: true,
+    validate: {
+      validator: (c) => c.length === 2 &&
+        c[0] >= -180 && c[0] <= 180 && c[1] >= -90 && c[1] <= 90,
+      message: "point.coordinates debe ser [longitud, latitud] válidos."
+    }
+  }
+},
+createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }
+
+locationSchema.index({ point: "2dsphere" });</pre>
+<figure><img src="img/74-gh-location-model.jpg"></figure>
+
+<h3>Zona como GeoJSON Polygon</h3>
+<p>El polígono es un arreglo de anillos; cada anillo es una lista de vértices [longitud, latitud] que termina en el mismo punto donde empieza. También tiene índice 2dsphere.</p>
+<pre>area: {
+  type: { type: String, enum: ["Polygon"], default: "Polygon", required: true },
+  coordinates: { type: [[[Number]]], required: true }
+}
+
+zoneSchema.index({ area: "2dsphere" });</pre>
+
+<h3>Relación por referencia y populate</h3>
+<p>En la base de datos solo se guarda el ObjectId. Al consultar, <code>populate</code> hace una segunda búsqueda y cambia el id por el documento, así el front puede mostrar nombres en lugar de ids.</p>
+<pre>const POPULATE = [
+  { path: "location",   select: "name category point" },
+  { path: "villain",    select: "name alias threatLevel" },
+  { path: "sighting",   select: "seenAt status" },
+  { path: "reportedBy", select: "name" },
+];
+
+return CrimeModel.find(query).populate(POPULATE).sort({ occurredAt: -1 });</pre>
+<figure><img src="img/79-gh-crime-model.jpg"></figure>
+
+<h2>Paso 4. Registro e inicio de sesión con bcrypt y JWT</h2>
+<p>En <code>auth.service.js</code> el registro revisa que el correo no exista, cifra la contraseña con bcrypt (10 rondas de sal) y guarda el usuario. El login busca el usuario con <code>.select("+password")</code>, porque el campo está oculto por defecto, y compara con <code>bcrypt.compare</code>.</p>
+<pre>// Registro
+const existing = await UserModel.findOne({ email: normalizedEmail });
+if (existing) {
+  throw new AppError("Ya existe una cuenta con ese correo.", 409);
+}
+const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+
+// Login
+const user = await UserModel.findOne({ email }).select("+password");
+const invalid = new AppError("Correo o contraseña incorrectos.", 401);
+if (!user) throw invalid;
+const matches = await bcrypt.compare(password, user.password);
+if (!matches) throw invalid;</pre>
+<table>
+  <tr><th>Parte</th><th>Qué hace</th></tr>
+  <tr><td>bcrypt.hash</td><td>Convierte la contraseña en un hash de un solo sentido. En MongoDB nunca se guarda la contraseña real.</td></tr>
+  <tr><td>unique: true</td><td>Índice único en el correo. Si dos registros llegan al mismo tiempo, MongoDB lanza el error 11000 y también se responde 409.</td></tr>
+  <tr><td>Mismo mensaje de error</td><td>Se responde igual si el correo no existe o si la contraseña está mal, para no revelar qué correos están registrados.</td></tr>
+  <tr><td>JWT</td><td>Al iniciar sesión se firma un token con el id y el rol del usuario usando <code>JWT_SECRET</code>; expira en 1 día.</td></tr>
+  <tr><td>requireAuth</td><td>Middleware que lee <code>Authorization: Bearer &lt;token&gt;</code>. Sin token válido responde 401. Se aplica con <code>router.use(requireAuth)</code> a todas las rutas de datos.</td></tr>
+</table>
+<p>En el frontend, Axios agrega el token a cada petición y, si la API responde 401, borra el token y regresa al login:</p>
+<pre>api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('spyder_token')
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})</pre>
+<figure><img src="img/78-gh-auth-service.jpg"></figure>
+
+<h2>Paso 5. Rutas, servicios y middlewares</h2>
+<p>Cada capa tiene una sola responsabilidad:</p>
+<table>
+  <tr><th>Capa</th><th>Responsabilidad</th></tr>
+  <tr><td>routes</td><td>Solo reciben la petición, llaman al servicio y responden con el código HTTP. <code>routes/index.js</code> monta todo bajo <code>/api</code>.</td></tr>
+  <tr><td>services</td><td>Toda la lógica y las operaciones con MongoDB. Un servicio (clase) por entidad: auth, locations, zones, villians, sightings y crimes.</td></tr>
+  <tr><td>middlewares</td><td>Validadores de body, query e id por entidad; <code>requireAuth</code>; y <code>error.handler.js</code> con <code>notFoundHandler</code>, <code>logErrors</code> y <code>errorHandler</code>.</td></tr>
+  <tr><td>models</td><td>Esquemas de Mongoose.</td></tr>
+  <tr><td>utils</td><td><code>AppError</code> (error con código), token, constantes y validaciones.</td></tr>
+</table>
+<p>Ejemplo de un router: no tiene lógica, solo valida, llama al servicio y responde.</p>
+<pre>router.use(requireAuth);
+
+router.get("/", validateLocationQuery, async (req, res) => {
+  const locations = await locationsService.getAll(req.query);
+  res.status(200).json(locations);
+});
+
+router.post("/", validateLocationPayload(), async (req, res) => {
+  const location = await locationsService.create(req.body, req.user.id);
+  res.status(201).json(location);
+});</pre>
+<figure><img src="img/77-gh-locations-router.jpg"></figure>
+
+<h3>Camino de una petición (POST /api/locations)</h3>
+<ul>
+  <li><code>cors</code> revisa que el origen sea el dominio de Vercel.</li>
+  <li><code>express.json()</code> convierte el body.</li>
+  <li><code>requireAuth</code> verifica el token y pone el usuario en <code>req.user</code>. Si falla, 401.</li>
+  <li><code>validateLocationPayload</code> revisa nombre, descripción, categoría y coordenadas, y rechaza campos desconocidos. Si falla, 400 con la lista de errores.</li>
+  <li>El router llama a <code>locationsService.create()</code>, que arma el Point [longitud, latitud] y guarda.</li>
+  <li>Se responde 201 con la ubicación creada.</li>
+  <li>Si algo falla en cualquier paso, el error llega a <code>errorHandler</code>.</li>
+</ul>
+
+<h3>Manejo centralizado de errores</h3>
+<p>Los servicios lanzan <code>new AppError("mensaje", código)</code>. Express 5 manda solo al manejador de errores cualquier error de una ruta async, por eso las rutas no necesitan try/catch. Al final de <code>app.js</code> se registran en este orden:</p>
+<pre>app.use(notFoundHandler);   // cualquier ruta no definida → 404
+app.use(logErrors);         // imprime el error en consola
+app.use(errorHandler);      // responde JSON con el código correcto</pre>
+<p><code>errorHandler</code> también traduce los errores de Mongoose: un id mal formado (CastError) y un ValidationError responden 400. Si es un error 500, oculta el mensaje real y responde "Ocurrió un error interno en el servidor."</p>
+<figure><img src="img/76-gh-error-handler.jpg"></figure>
+
+<h3>Códigos HTTP que usa la API</h3>
+<table>
+  <tr><th>Código</th><th>Cuándo se usa</th></tr>
+  <tr><td>200</td><td>GET, PATCH y DELETE exitosos.</td></tr>
+  <tr><td>201</td><td>POST que crea algo (registro, ubicación, zona, villano, crimen, avistamiento).</td></tr>
+  <tr><td>400</td><td>Validación fallida, id inválido, JSON mal formado o zona del filtro que no existe.</td></tr>
+  <tr><td>401</td><td>Sin token, token inválido o expirado, login incorrecto.</td></tr>
+  <tr><td>403</td><td>Origen no permitido por CORS.</td></tr>
+  <tr><td>404</td><td>Recurso o ruta que no existe.</td></tr>
+  <tr><td>409</td><td>Conflicto: correo ya registrado, nombre de zona o villano repetido.</td></tr>
+  <tr><td>500</td><td>Error inesperado del servidor.</td></tr>
+</table>
+
+<h2>Paso 6. Búsqueda, filtros y consultas geográficas</h2>
+<p>El filtrado se resuelve en el backend. El front manda los filtros como parámetros de consulta y <code>locations.service.js</code> arma la consulta de MongoDB:</p>
+<pre>GET /api/locations?search=plaza&category=crimen&zone=&lt;idZona&gt;</pre>
+<pre>if (search.trim()) {
+  query.name = { $regex: escapeRegex(search.trim()), $options: "i" };
+}
+if (category !== "all") {
+  query.category = category;
+}
+if (zone !== "all") {
+  const zoneDoc = await ZoneModel.findById(zone);
+  if (!zoneDoc) throw new AppError("La zona del filtro no existe.", 400);
+  query.point = { $geoWithin: { $geometry: zoneDoc.toObject().area } };
+}</pre>
+<table>
+  <tr><th>Parte</th><th>Qué hace</th></tr>
+  <tr><td><code>$regex</code> + <code>$options: "i"</code></td><td>Búsqueda por texto parcial sin importar mayúsculas. Como no lleva ^ ni $, encuentra el texto en cualquier parte del nombre.</td></tr>
+  <tr><td><code>escapeRegex</code></td><td>Escapa caracteres como <code>.*</code> para que el texto del usuario no rompa la expresión regular.</td></tr>
+  <tr><td><code>$geoWithin</code></td><td>Tercer filtro (por zona): regresa solo las ubicaciones cuyo punto cae dentro del polígono de la zona.</td></tr>
+  <tr><td><code>$geoIntersects</code></td><td>En el detalle de una ubicación, busca las zonas cuyo polígono toca ese punto.</td></tr>
+</table>
+<figure><img src="img/75-gh-locations-service.jpg"></figure>
+
+<h2>Paso 7. Frontend con Vue 3, Leaflet y Leaflet-Geoman</h2>
+<ul>
+  <li><b>Vue Router:</b> <code>/login</code> y <code>/register</code> son solo para invitados; <code>/</code>, <code>/villanos</code>, <code>/crimenes</code> y <code>/avistamientos</code> tienen <code>meta.requiresAuth</code>. El <code>beforeEach</code> manda al login si no hay token.</li>
+  <li><b>Pinia:</b> la tabla y los marcadores salen del mismo arreglo del store <code>locations</code>. Después de cada POST, PATCH o DELETE el store vuelve a pedir la lista y Vue repinta el mapa y la tabla sin recargar la página.</li>
+  <li><b>Leaflet</b> (componente <code>BaseMap.vue</code>): mapa de OpenStreetMap, marcadores con color por categoría y popups. <code>map.on('click')</code> entrega <code>event.latlng</code> para crear una ubicación.</li>
+  <li><b>Leaflet-Geoman:</b> <code>map.pm.enableDraw('Polygon')</code> activa el dibujo. El evento <code>pm:create</code> entrega la capa, que se convierte con <code>toGeoJSON().geometry</code> y se manda a <code>POST /api/zones</code>.</li>
+  <li><b>Búsqueda con debounce de 300 ms:</b> espera a que el usuario deje de escribir para no mandar una petición por cada tecla.</li>
+</ul>
+<pre>router.beforeEach((to) => {
+  const auth = useAuthStore()
+  if (to.meta.requiresAuth && !auth.isAuthenticated) {
+    return { name: 'login' }
+  }
+  if (to.meta.guestOnly && auth.isAuthenticated) {
+    return { name: 'map' }
+  }
+  return true
+})</pre>
+<figure><img src="img/80-gh-frontend-src.jpg"></figure>
+
+<h2>Paso 8. Despliegue</h2>
+<table>
+  <tr><th>Parte</th><th>Servicio</th><th>Configuración</th></tr>
+  <tr><td>Base de datos</td><td>MongoDB Atlas (M0)</td><td>Cluster en la nube con acceso de red habilitado para Render.</td></tr>
+  <tr><td>Backend</td><td>Render (Web Service)</td><td>Root Directory <code>backend</code>, build <code>npm install</code>, start <code>npm start</code>. Variables de entorno en el panel.</td></tr>
+  <tr><td>Frontend</td><td>Vercel</td><td>Root Directory <code>frontend</code>, variable <code>VITE_API_URL</code>. <code>vercel.json</code> redirige todas las rutas a <code>index.html</code> para que funcionen las rutas de Vue al recargar.</td></tr>
+</table>
+<figure><img src="img/70-gh-repo.jpg"></figure>
+<figure><img src="img/72-gh-readme.jpg"></figure>
+
+<!-- 4. RESULTADOS -->
+<h1 class="salto">Resultados</h1>
+<p>Todas las capturas se tomaron de la aplicación publicada en Vercel con el usuario de prueba. Para crear, editar y eliminar se usaron registros temporales que se borraron al terminar.</p>
+
+<h2>Inicio de sesión <span class="pts">(10 pts)</span></h2>
+<p>La aplicación tiene su propia vista de login. Las credenciales se validan contra los usuarios guardados en MongoDB, comparando la contraseña con su versión cifrada. Si los datos están mal se muestra un mensaje claro.</p>
+<figure class="sm"><img src="img/01-login.jpg"></figure>
+<figure class="sm"><img src="img/02-login-error.jpg"></figure>
+<figure class="md"><img src="img/67-api-login-401.jpg"></figure>
+<p>Sin iniciar sesión no se puede entrar a las vistas internas. Al escribir <code>/villanos</code> en la URL sin sesión, el router redirige a <code>/login</code>, y aunque alguien se salte el front, la API responde 401 sin token:</p>
+<figure class="md"><img src="img/64-api-401.jpg"></figure>
+<figure><img src="img/05-principal.jpg"></figure>
+
+<h2>Registro de usuarios <span class="pts">(10 pts)</span></h2>
+<p>Desde la pantalla de acceso se puede crear una cuenta. Se validan los campos (nombre de 2 a 60 caracteres, correo con formato válido y contraseña de 8 a 72 caracteres con letra y número), la contraseña se guarda cifrada con bcrypt y no se permiten correos duplicados.</p>
+<figure class="sm"><img src="img/03-registro.jpg"></figure>
+<figure class="sm"><img src="img/03-registro-validacion.jpg"></figure>
+<figure class="sm"><img src="img/04-registro-duplicado.jpg"></figure>
+<figure class="md"><img src="img/68-api-registro-400.jpg"></figure>
+
+<h2>CRUD internos <span class="pts">(10 pts)</span></h2>
+<p>Se hicieron 3 CRUD completos de entidades propias: <b>villanos, crímenes y avistamientos</b>. Cada uno tiene su vista, su servicio, su validador y los endpoints GET, GET por id, POST, PATCH y DELETE. Las relaciones por referencia se resuelven con populate.</p>
+
+<h3>Villanos</h3>
+<figure><img src="img/30-villanos-lista.jpg"></figure>
+<figure><img src="img/31-villano-form-lleno.jpg"></figure>
+<figure><img src="img/33-villano-editar.jpg"></figure>
+<figure><img src="img/34-villano-editado.jpg"></figure>
+<figure><img src="img/35-villano-confirmar-eliminar.jpg"></figure>
+<figure><img src="img/36-villano-eliminado.jpg"></figure>
+
+<h3>Crímenes</h3>
+<figure><img src="img/40-crimenes-lista.jpg"></figure>
+<figure><img src="img/40-crimenes-modal-crear.jpg"></figure>
+<figure><img src="img/40-crimenes-lista-completa.jpg"></figure>
+<figure class="md"><img src="img/63-api-crimen-populate.jpg"></figure>
+
+<h3>Avistamientos</h3>
+<figure><img src="img/50-avistamientos-lista.jpg"></figure>
+<figure><img src="img/50-avistamientos-modal-crear.jpg"></figure>
+<figure><img src="img/50-avistamientos-lista-completa.jpg"></figure>
+
+<h2>Registro de ubicaciones exactas <span class="pts">(10 pts)</span></h2>
+<p>Al hacer clic en el mapa se abre el formulario con la latitud y la longitud del punto. Se captura nombre, descripción y categoría. Se guarda en MongoDB como GeoJSON Point [longitud, latitud] y aparece en el mapa con su popup.</p>
+<figure><img src="img/07-mapa-leon.jpg"></figure>
+<figure><img src="img/08-crear-modal.jpg"></figure>
+<figure><img src="img/09-creada-alerta.jpg"></figure>
+
+<h2>Edición de ubicaciones <span class="pts">(5 pts)</span></h2>
+<p>La ubicación se edita dando clic en el popup y editando ahí mismo. Se manda un PATCH solo con los campos que cambiaron.</p>
+<figure><img src="img/11-popup.jpg"></figure>
+<figure><img src="img/12-popup-editar.jpg"></figure>
+<figure><img src="img/13-editada.jpg"></figure>
+
+<h2>Eliminación de ubicaciones <span class="pts">(5 pts)</span></h2>
+<p>La ubicación se elimina desde el mismo popup. Se pide confirmación y se hace DELETE; los avistamientos y crímenes ligados se eliminan en cascada.</p>
+<figure><img src="img/15-confirmar-eliminar.jpg"></figure>
+<figure><img src="img/16-eliminada.jpg"></figure>
+
+<h2>Tabla de ubicaciones registradas <span class="pts">(10 pts)</span></h2>
+<p>Debajo del mapa está la tabla con todos los datos de las ubicaciones guardadas en MongoDB, excepto el ID. La categoría se muestra por su nombre y "Registrado por" muestra el nombre del usuario gracias a populate. Se actualiza sin recargar la página cada vez que se crea, edita o elimina una ubicación.</p>
+<figure><img src="img/06-principal-completa.jpg"></figure>
+<figure><img src="img/10-tabla-nueva.jpg"></figure>
+<figure><img src="img/14-tabla-editada.jpg"></figure>
+
+<h2>Búsqueda y filtros <span class="pts">(10 pts)</span></h2>
+<p>Hay búsqueda por nombre (texto parcial, sin importar mayúsculas), filtro por categoría y un tercer filtro por <b>zona</b>. El filtrado se resuelve en el backend con parámetros de consulta y el resultado se refleja en el mapa y en la tabla.</p>
+<figure><img src="img/21-filtro-busqueda.jpg"></figure>
+<figure><img src="img/22-filtro-categoria.jpg"></figure>
+<figure><img src="img/23-filtro-zona.jpg"></figure>
+<figure class="md"><img src="img/61-api-filtro.jpg"></figure>
+
+<h2>Trazo de zonas en el mapa <span class="pts">(15 pts)</span></h2>
+<p>El usuario dibuja polígonos sobre el mapa con Leaflet-Geoman y les asigna nombre, descripción y nivel de riesgo. Se guardan en MongoDB como GeoJSON Polygon con sus vértices [longitud, latitud], se cargan de nuevo al abrir la aplicación y permanecen hasta que el usuario las elimina.</p>
+<figure><img src="img/17-dibujando-zona.jpg"></figure>
+<figure><img src="img/18-zona-modal.jpg"></figure>
+<figure><img src="img/20-zona-tras-recargar.jpg"></figure>
+<figure class="md"><img src="img/62-api-zonas-geojson.jpg"></figure>
+<figure><img src="img/24-confirmar-eliminar-zona.jpg"></figure>
+<figure><img src="img/25-zona-eliminada.jpg"></figure>
+
+<h2>Diseño de interfaz <span class="pts">(10 pts)</span></h2>
+<p>La aplicación tiene 6 vistas: inicio de sesión, registro, principal con mapa y tabla, villanos, crímenes y avistamientos. La navegación es por un menú lateral con el usuario y el botón de cerrar sesión. El diseño mantiene la misma paleta y tipografía retro en todas las vistas, y todas las acciones muestran mensajes de éxito (verde) o de error (rojo).</p>
+<table>
+  <tr><th>Vista</th><th>Ruta</th><th>Contenido</th></tr>
+  <tr><td>Inicio de sesión</td><td>/login</td><td>Formulario de acceso</td></tr>
+  <tr><td>Registro</td><td>/register</td><td>Formulario para crear cuenta</td></tr>
+  <tr><td>Principal</td><td>/</td><td>Mapa, zonas, filtros y tabla de ubicaciones</td></tr>
+  <tr><td>Villanos</td><td>/villanos</td><td>CRUD de villanos con mapa de guaridas</td></tr>
+  <tr><td>Crímenes</td><td>/crimenes</td><td>CRUD de crímenes con mapa de incidentes</td></tr>
+  <tr><td>Avistamientos</td><td>/avistamientos</td><td>CRUD de avistamientos con mapa</td></tr>
+</table>
+<figure><img src="img/30-villanos-detalle.jpg"></figure>
+<figure><img src="img/40-crimenes-detalle.jpg"></figure>
+<figure><img src="img/50-avistamientos-detalle.jpg"></figure>
+
+<h2>Estructura del backend <span class="pts">(10 pts)</span></h2>
+<p>El backend sigue las capas del semestre (Paso 1 y Paso 5) y responde con los códigos HTTP correctos. Estas son respuestas reales de la API publicada:</p>
+<figure class="md"><img src="img/60-api-health.jpg"></figure>
+<figure class="md"><img src="img/65-api-404.jpg"></figure>
+<figure class="md"><img src="img/66-api-400.jpg"></figure>
+
+<!-- 5. PRUEBAS -->
+<h1>Pruebas realizadas</h1>
+<ul>
+  <li>Entrar a /villanos sin sesión redirigió a /login.</li>
+  <li>Login con contraseña incorrecta mostró el mensaje de error y la API respondió 401.</li>
+  <li>Login con el usuario de prueba entró a la vista principal.</li>
+  <li>Registro con datos inválidos mostró los errores; con correo repetido respondió 409.</li>
+  <li>Clic en el mapa creó la ubicación (201) y apareció en el mapa y en la tabla.</li>
+  <li>Editar desde el popup actualizó la ubicación (200) y la tabla sin recargar.</li>
+  <li>Eliminar desde el popup borró la ubicación (200) del mapa y de la tabla.</li>
+  <li>Búsqueda "plaza", filtro "Crimen" y filtro por zona regresaron solo los registros correctos.</li>
+  <li>Dibujar una zona la guardó como Polygon; al recargar siguió ahí; al eliminarla desapareció.</li>
+  <li>Villanos: crear (201), editar (200) y eliminar (200) funcionaron desde la vista.</li>
+  <li>Crímenes y avistamientos mostraron sus relaciones con populate.</li>
+  <li>GET /api/locations sin token respondió 401, una ruta inexistente 404 y un id inválido 400.</li>
+</ul>
+
+<!-- 6. CONCLUSIONES -->
+<h1 class="salto">Conclusión</h1>
+
+<h2>Fernanda Estefania Ballesteros Moreno</h2>
+<p>Al preparar el repositorio y el backend aprendí la importancia de proteger los datos sensibles desde el principio. Configurar el <code>.gitignore</code> y el <code>.env.example</code> antes de subir cualquier cosa evitó que la cadena de conexión o los secretos quedaran en GitHub. También entendí por qué la estructura en capas ayuda a trabajar en equipo: cada quien sabía dónde iba cada parte (rutas, servicios, modelos y middlewares) sin pisar el trabajo de los demás. Me quedo con que guardar las ubicaciones en GeoJSON con índice 2dsphere es lo que permite hacer consultas geográficas reales, como el filtro por zona.</p>
+
+<h2>Rogelio Emmanuel Ayala Melendez</h2>
+<p>En este proyecto me tocó armar la base del frontend con Vue: el login, el registro, la vista principal con el mapa, la tabla, los filtros y las vistas de los CRUD. Lo que más aprendí fue a manejar el estado con Pinia, porque al tener el mapa y la tabla leyendo del mismo store, los dos se actualizan solos después de crear, editar o eliminar sin recargar la página. También aprendí a usar Leaflet-Geoman para dibujar las zonas y a convertir el polígono a GeoJSON antes de mandarlo a la API. Partir de los diseños de cada vista nos ayudó a que la interfaz se viera coherente.</p>
+
+<h2>Erick Gustavo Estrada Medina</h2>
+<p>Mi parte fue conectar los CRUD de villanos, crímenes y avistamientos a la API, ajustar los datos y el mapa a León, Guanajuato y publicar la aplicación. Lo que más me dejó fue entender el orden de las coordenadas: Leaflet trabaja con [lat, lng] y GeoJSON con [lng, lat], y si se invierten los puntos aparecen en otro lugar del mundo. También aprendí que desplegar es parte del desarrollo: configurar las variables en Render, el CORS con el dominio de Vercel y el <code>vercel.json</code> para que las rutas de Vue funcionaran al recargar. El proyecto quedó completo y se puede probar desde cualquier lugar con el usuario de prueba.</p>
+
+<h1 class="salto">Calificación</h1>
+<figure class="rub"><img src="img/rubrica-firmada-2.jpg"></figure>
+<figure class="rub"><img src="img/rubrica-firmada-1.jpg"></figure>
+
+</body>
+</html>
