@@ -8,7 +8,7 @@ Integrantes: Fernanda Estefania Ballesteros Moreno, Erick Gustavo Estrada Medina
 |---|---|
 | `spidey-tracker/` | Aplicación completa: `backend/` (Node.js + Express + MongoDB) y `frontend/` (Vue 3 + Leaflet). Ver su README para correrla localmente. |
 | `spidey-tracker-front/` | Repositorio original del frontend antes de unirse al repo principal. |
-| `reporte/` | Reporte del proyecto en PDF, su fuente HTML y las capturas. |
+| `reporte/` | Reporte del proyecto en PDF y las capturas. |
 
 - App publicada: https://spidey-tracker-black.vercel.app
 - API: https://spidey-tracker-tasw.onrender.com/api
